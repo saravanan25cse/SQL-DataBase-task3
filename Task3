@@ -1,0 +1,41 @@
+CREATE TABLE Students (
+    student_id INTEGER PRIMARY KEY,
+    student_name TEXT NOT NULL,
+    department TEXT NOT NULL,
+    age INTEGER,
+    email TEXT UNIQUE
+);
+
+CREATE TABLE Courses (
+    course_id INTEGER PRIMARY KEY,
+    course_name TEXT NOT NULL,
+    credits INTEGER
+);
+
+CREATE TABLE Enrolments (
+    enrolment_id INTEGER PRIMARY KEY,
+    student_id INTEGER,
+    course_id INTEGER,
+    semester INTEGER,
+    FOREIGN KEY (student_id) REFERENCES Students(student_id),
+    FOREIGN KEY (course_id) REFERENCES Courses(course_id)
+);
+
+INSERT INTO Students VALUES
+(101, 'Arun', 'CSE', 19, 'arun@gmail.com'),
+(102, 'Bala', 'ECE', 20, 'bala@gmail.com'),
+(103, 'Divya', 'IT', 19, 'divya@gmail.com');
+
+INSERT INTO Courses VALUES
+(201, 'Java Programming', 4),
+(202, 'Database Management', 3),
+(203, 'Web Development', 4);
+
+INSERT INTO Enrolments VALUES
+(1, 101, 201, 3),
+(2, 102, 202, 3),
+(3, 103, 203, 3);
+
+SELECT * FROM Students;
+SELECT * FROM Courses;
+SELECT * FROM Enrolments;
